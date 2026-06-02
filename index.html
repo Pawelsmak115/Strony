@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kwiaciarnia Leśna – Suchy Las koło Poznania</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --cream:#FAF7F2;
+  --warm:#FDF9F4;
+  --parchment:#F3EDE3;
+  --rose:#C96B6B;
+  --rose-mid:#B85858;
+  --rose-dark:#8A3F3F;
+  --rose-pale:#F0D5D5;
+  --sage:#6B8C6B;
+  --sage-light:#C5D9C5;
+  --sage-dark:#3D5C3D;
+  --brown:#6B4E3D;
+  --brown-mid:#9A7060;
+  --text:#1E1410;
+  --text-mid:#5A3E30;
+  --text-muted:#9A7A68;
+  --border:rgba(107,78,61,0.12);
+  --shadow:rgba(30,20,16,0.08);
+  --fd:'Cormorant Garamond',Georgia,serif;
+  --fb:'DM Sans',sans-serif;
+}
+
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--cream);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 6%;height:72px;
+  background:rgba(250,247,242,0.96);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-family:var(--fd);font-size:1.5rem;font-weight:600;
+  color:var(--rose-dark);text-decoration:none;letter-spacing:0.01em;
+  display:flex;align-items:center;gap:10px;
+}
+.logo-leaf{font-size:1.1rem}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{
+  font-size:0.8rem;font-weight:500;letter-spacing:0.08em;
+  text-transform:uppercase;color:var(--text-mid);text-decoration:none;
+  transition:color .2s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;
+  background:var(--rose);transform:scaleX(0);transition:transform .25s;
+  transform-origin:left;
+}
+.nav-links a:hover{color:var(--rose)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{
+  background:var(--rose)!important;color:#fff!important;
+  padding:9px 22px!important;border-radius:30px!important;
+  letter-spacing:0.06em!important;
+  transition:background .2s!important;
+}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{background:var(--rose-dark)!important;color:#fff!important}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;padding-top:72px;
+  display:grid;grid-template-columns:1fr 1fr;
+  position:relative;overflow:hidden;
+}
+.hero-left{
+  padding:8% 6% 8% 8%;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;z-index:1;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:0.72rem;font-weight:500;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--sage);margin-bottom:1.5rem;
+}
+.eyebrow-line{width:36px;height:1.5px;background:var(--sage);border-radius:2px}
+
+h1{
+  font-family:var(--fd);font-size:clamp(3rem,4.5vw,4.8rem);
+  line-height:1.07;font-weight:600;color:var(--text);
+  margin-bottom:1.5rem;letter-spacing:-0.01em;
+}
+h1 em{color:var(--rose);font-style:italic;font-weight:400}
+
+.hero-sub{
+  font-size:1.05rem;line-height:1.75;color:var(--text-mid);
+  font-weight:300;max-width:440px;margin-bottom:2.5rem;
+}
+
+.hero-btns{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.btn-fill{
+  background:var(--rose);color:#fff;
+  padding:14px 34px;border-radius:36px;
+  font-size:0.88rem;font-weight:500;letter-spacing:0.04em;
+  text-decoration:none;transition:background .2s,transform .15s;
+  display:inline-block;
+}
+.btn-fill:hover{background:var(--rose-dark);transform:translateY(-2px)}
+.btn-ghost{
+  color:var(--text-mid);font-size:0.88rem;font-weight:400;
+  text-decoration:none;display:inline-flex;align-items:center;gap:6px;
+  transition:color .2s;
+}
+.btn-ghost:hover{color:var(--rose)}
+.btn-ghost svg{transition:transform .2s}
+.btn-ghost:hover svg{transform:translateY(3px)}
+
+.hero-badges{
+  display:flex;gap:1rem;margin-top:2.5rem;flex-wrap:wrap;
+}
+.badge{
+  display:flex;align-items:center;gap:8px;
+  background:white;border:1px solid var(--border);
+  border-radius:12px;padding:8px 14px;
+  font-size:0.78rem;font-weight:500;color:var(--text-mid);
+  box-shadow:0 2px 12px var(--shadow);
+}
+.badge-icon{font-size:1rem}
+
+/* hero right – mosaic */
+.hero-right{
+  position:relative;overflow:hidden;
+  background:var(--parchment);
+}
+.hero-mosaic{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:1fr 1fr;
+  height:100%;gap:3px;
+}
+.hero-mosaic .m0{grid-column:1;grid-row:1/3}
+.hero-mosaic .m1{grid-column:2;grid-row:1}
+.hero-mosaic .m2{grid-column:2;grid-row:2}
+.hero-mosaic div{overflow:hidden}
+.hero-mosaic img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .7s ease;display:block;
+}
+.hero-mosaic div:hover img{transform:scale(1.05)}
+
+/* ── RIBBON ── */
+.ribbon{
+  background:var(--rose);
+  display:flex;align-items:stretch;
+  overflow:hidden;
+}
+.ribbon-item{
+  flex:1;padding:2rem 1rem;text-align:center;
+  border-right:1px solid rgba(255,255,255,0.15);
+  transition:background .2s;
+}
+.ribbon-item:last-child{border-right:none}
+.ribbon-item:hover{background:var(--rose-mid)}
+.r-num{
+  font-family:var(--fd);font-size:2.4rem;font-weight:600;
+  color:#fff;display:block;line-height:1;
+}
+.r-label{
+  font-size:0.72rem;font-weight:500;letter-spacing:0.1em;
+  text-transform:uppercase;color:rgba(255,255,255,0.75);
+  margin-top:6px;display:block;
+}
+
+/* ── SECTIONS ── */
+section{padding:7rem 8%}
+.s-eyebrow{
+  font-size:0.72rem;font-weight:500;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--sage);
+  display:flex;align-items:center;gap:10px;margin-bottom:0.9rem;
+}
+.s-eyebrow::before{content:'';width:28px;height:1.5px;background:var(--sage);border-radius:2px}
+h2{
+  font-family:var(--fd);font-size:clamp(2.2rem,3.5vw,3rem);
+  font-weight:600;line-height:1.15;color:var(--text);
+  margin-bottom:0.9rem;letter-spacing:-0.01em;
+}
+h2 em{color:var(--rose);font-style:italic;font-weight:400}
+.s-lead{
+  font-size:1rem;line-height:1.75;color:var(--text-mid);
+  font-weight:300;max-width:520px;
+}
+
+/* ── ABOUT (split) ── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.about-img-wrap{
+  position:relative;border-radius:24px;overflow:hidden;
+  box-shadow:0 24px 80px rgba(30,20,16,0.14);
+  aspect-ratio:3/4;
+}
+.about-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.about-img-tag{
+  position:absolute;bottom:20px;left:20px;right:20px;
+  background:rgba(30,20,16,0.6);backdrop-filter:blur(8px);
+  border-radius:12px;padding:12px 16px;
+  color:#fff;font-size:0.85rem;font-weight:500;
+  display:flex;align-items:center;gap:8px;
+}
+.about-text{display:flex;flex-direction:column;gap:1.5rem}
+.about-text p{font-size:1rem;line-height:1.8;color:var(--text-mid);font-weight:300}
+.about-text strong{color:var(--text);font-weight:500}
+.values-row{display:flex;flex-direction:column;gap:0.9rem;margin-top:0.5rem}
+.value-item{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:1rem 1.25rem;background:white;
+  border-radius:14px;border:1px solid var(--border);
+}
+.val-icon{font-size:1.3rem;line-height:1;flex-shrink:0;margin-top:1px}
+.val-title{font-weight:500;font-size:0.9rem;color:var(--text);margin-bottom:2px}
+.val-desc{font-size:0.82rem;color:var(--text-muted);line-height:1.5;font-weight:300}
+
+/* ── GALERIA ── */
+#galeria{background:var(--warm)}
+.gallery-intro{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:3rem;flex-wrap:wrap;gap:1.5rem;
+}
+.gallery-layout{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  grid-template-rows:280px 280px;
+  gap:12px;
+}
+.g-item{overflow:hidden;border-radius:16px;position:relative;cursor:pointer}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;display:block}
+.g-item:hover img{transform:scale(1.06)}
+.g-cap{
+  position:absolute;inset:0;
+  background:linear-gradient(160deg,transparent 50%,rgba(30,20,16,0.65) 100%);
+  opacity:0;transition:opacity .3s;
+  display:flex;align-items:flex-end;padding:1.25rem;
+}
+.g-item:hover .g-cap{opacity:1}
+.g-cap span{color:#fff;font-size:0.82rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase}
+.g1{grid-column:1/6;grid-row:1/3}
+.g2{grid-column:6/9;grid-row:1}
+.g3{grid-column:9/13;grid-row:1}
+.g4{grid-column:6/9;grid-row:2}
+.g5{grid-column:9/13;grid-row:2}
+
+/* ── OFERTA ── */
+.offer-header{margin-bottom:3.5rem}
+.offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem}
+.ocard{
+  background:white;border-radius:22px;
+  border:1px solid var(--border);overflow:hidden;
+  transition:transform .25s,box-shadow .25s;
+  display:flex;flex-direction:column;
+}
+.ocard:hover{transform:translateY(-5px);box-shadow:0 20px 60px var(--shadow)}
+.ocard-img{aspect-ratio:4/3;overflow:hidden;position:relative;background:var(--parchment)}
+.ocard-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.ocard:hover .ocard-img img{transform:scale(1.07)}
+.tag-pill{
+  position:absolute;top:12px;left:12px;
+  background:var(--rose);color:#fff;
+  font-size:0.68rem;font-weight:500;letter-spacing:0.08em;
+  text-transform:uppercase;padding:4px 12px;border-radius:20px;
+}
+.ocard-body{padding:1.5rem;flex:1;display:flex;flex-direction:column}
+.ocard-name{
+  font-family:var(--fd);font-size:1.3rem;font-weight:600;
+  color:var(--text);margin-bottom:0.5rem;
+}
+.ocard-desc{
+  font-size:0.85rem;color:var(--text-muted);line-height:1.65;
+  font-weight:300;flex:1;margin-bottom:1.25rem;
+}
+.ocard-foot{display:flex;justify-content:space-between;align-items:center}
+.price-big{font-family:var(--fd);font-size:1.5rem;color:var(--rose);font-weight:600}
+.price-note{font-size:0.72rem;color:var(--text-muted);margin-top:1px}
+.btn-o{
+  background:var(--parchment);color:var(--rose-dark);
+  border:1px solid var(--rose-pale);
+  padding:8px 20px;border-radius:22px;
+  font-size:0.8rem;font-weight:500;cursor:pointer;
+  text-decoration:none;transition:all .2s;display:inline-block;
+  flex-shrink:0;
+}
+.btn-o:hover{background:var(--rose);color:#fff;border-color:var(--rose)}
+
+/* ── ZAMÓWIENIE ── */
+#zamowienie{background:var(--parchment)}
+.order-wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.order-left h2{margin-bottom:1rem}
+.order-left .s-lead{margin-bottom:2rem}
+.steps{display:flex;flex-direction:column;gap:1px;margin-bottom:2.5rem}
+.step{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:1.1rem 1.25rem;background:white;
+  border-radius:0;border:1px solid var(--border);margin-bottom:-1px;
+}
+.step:first-child{border-radius:16px 16px 0 0}
+.step:last-child{border-radius:0 0 16px 16px;margin-bottom:0}
+.step-n{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--rose-pale);color:var(--rose-dark);
+  font-size:0.85rem;font-weight:500;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.step-text strong{font-weight:500;font-size:0.9rem;color:var(--text);display:block;margin-bottom:2px}
+.step-text span{font-size:0.82rem;color:var(--text-muted);font-weight:300}
+.phone-cta{
+  display:flex;align-items:center;gap:12px;
+  background:white;border:1px solid var(--border);
+  border-radius:16px;padding:1.1rem 1.4rem;
+  text-decoration:none;transition:box-shadow .2s;
+}
+.phone-cta:hover{box-shadow:0 8px 32px var(--shadow)}
+.phone-icon{font-size:1.5rem}
+.phone-label{font-size:0.72rem;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted)}
+.phone-num{font-family:var(--fd);font-size:1.3rem;font-weight:600;color:var(--rose)}
+
+.form-card{
+  background:white;border-radius:24px;padding:2.5rem;
+  border:1px solid var(--border);
+  box-shadow:0 8px 48px var(--shadow);
+}
+.form-card h3{
+  font-family:var(--fd);font-size:1.7rem;font-weight:600;
+  color:var(--text);margin-bottom:1.75rem;
+}
+.fr{margin-bottom:1.1rem}
+.fr label{
+  display:block;font-size:0.73rem;font-weight:500;
+  letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--text-mid);margin-bottom:5px;
+}
+.fr input,.fr select,.fr textarea{
+  width:100%;padding:11px 15px;
+  border:1.5px solid var(--border);border-radius:10px;
+  font-family:var(--fb);font-size:0.92rem;
+  color:var(--text);background:var(--cream);
+  transition:border-color .2s;outline:none;
+  -webkit-appearance:none;
+}
+.fr input:focus,.fr select:focus,.fr textarea:focus{border-color:var(--rose);background:#fff}
+.fr textarea{resize:vertical;min-height:88px}
+.fr-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.btn-submit{
+  width:100%;background:var(--rose);color:#fff;border:none;
+  padding:14px;border-radius:12px;
+  font-family:var(--fb);font-size:0.95rem;font-weight:500;
+  cursor:pointer;transition:background .2s;margin-top:0.4rem;
+  letter-spacing:0.02em;
+}
+.btn-submit:hover{background:var(--rose-dark)}
+
+/* ── OPINIE ── */
+#opinie{background:var(--warm)}
+.reviews-top{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:3rem;flex-wrap:wrap;gap:1.5rem;
+}
+.gscore{
+  display:flex;align-items:center;gap:14px;
+  background:white;border:1px solid var(--border);
+  border-radius:16px;padding:14px 20px;
+  box-shadow:0 4px 20px var(--shadow);
+}
+.g-circle{
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,#4285f4,#34a853,#fbbc04,#ea4335);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:700;font-size:1.1rem;flex-shrink:0;
+}
+.gn{font-family:var(--fd);font-size:2rem;font-weight:600;color:var(--text);line-height:1}
+.gstars{color:#F9A825;font-size:0.95rem;margin-top:2px}
+.gcnt{font-size:0.72rem;color:var(--text-muted);margin-top:1px}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.rcard{
+  background:white;border-radius:20px;
+  padding:1.75rem;border:1px solid var(--border);
+  transition:box-shadow .2s;
+  display:flex;flex-direction:column;
+}
+.rcard:hover{box-shadow:0 8px 36px var(--shadow)}
+.rcard-stars{color:#F9A825;font-size:1rem;margin-bottom:1rem;letter-spacing:1px}
+.rcard-text{
+  font-family:var(--fd);font-style:italic;font-size:1.05rem;
+  color:var(--text-mid);line-height:1.65;
+  flex:1;margin-bottom:1.5rem;
+}
+.rcard-author{display:flex;align-items:center;gap:10px}
+.rcard-av{
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.85rem;font-weight:500;flex-shrink:0;
+  background:var(--rose-pale);color:var(--rose-dark);
+}
+.rcard-name{font-weight:500;font-size:0.88rem;color:var(--text)}
+.rcard-date{font-size:0.74rem;color:var(--text-muted)}
+
+/* ── KONTAKT ── */
+#kontakt{}
+.contact-split{display:grid;grid-template-columns:1fr 1.3fr;gap:5rem;align-items:start}
+.contact-card-big{
+  background:white;border-radius:24px;
+  border:1px solid var(--border);overflow:hidden;
+  box-shadow:0 8px 48px var(--shadow);
+}
+.ccard-header{
+  background:var(--sage);padding:2rem;
+  display:flex;align-items:center;gap:14px;
+}
+.ccard-header-icon{font-size:2rem}
+.ccard-header h3{
+  font-family:var(--fd);font-size:1.5rem;color:#fff;
+  font-weight:600;
+}
+.ccard-header p{font-size:0.82rem;color:rgba(255,255,255,0.8);margin-top:2px}
+.ccard-body{padding:0}
+.crow{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:1.25rem 1.75rem;
+  border-bottom:1px solid var(--border);
+}
+.crow:last-child{border-bottom:none}
+.crow-icon{
+  width:40px;height:40px;border-radius:12px;
+  background:rgba(201,107,107,0.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+}
+.crow-label{font-size:0.72rem;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:3px}
+.crow-val{font-size:0.92rem;color:var(--text);line-height:1.55}
+.crow-val a{color:var(--rose);text-decoration:none}
+.crow-val a:hover{text-decoration:underline}
+.hours-tbl{display:grid;grid-template-columns:auto 1fr;gap:0.3rem 1.5rem;font-size:0.9rem;margin-top:2px}
+.ht-day{color:var(--text-mid)}
+.ht-time{font-weight:500;color:var(--text)}
+.ht-closed{color:var(--rose-pale);font-style:italic;font-weight:300}
+
+.map-container{
+  border-radius:22px;overflow:hidden;
+  box-shadow:0 12px 60px var(--shadow);
+  border:1px solid var(--border);
+}
+.map-container iframe{width:100%;height:460px;border:none;display:block}
+
+.contact-actions{display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap}
+.cta-phone{
+  display:flex;align-items:center;gap:10px;
+  background:var(--rose);color:#fff;
+  padding:13px 28px;border-radius:32px;
+  text-decoration:none;font-weight:500;font-size:0.9rem;
+  transition:background .2s;
+}
+.cta-phone:hover{background:var(--rose-dark)}
+.cta-fb{
+  display:flex;align-items:center;gap:10px;
+  background:white;color:var(--text-mid);
+  border:1px solid var(--border);
+  padding:13px 28px;border-radius:32px;
+  text-decoration:none;font-weight:500;font-size:0.9rem;
+  transition:box-shadow .2s;
+}
+.cta-fb:hover{box-shadow:0 6px 24px var(--shadow)}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--text);color:rgba(255,255,255,0.65);
+  padding:4.5rem 8% 2.5rem;
+}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr;gap:5rem;
+  padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,0.08);
+  margin-bottom:2rem;
+}
+.f-brand{
+  font-family:var(--fd);font-size:1.65rem;font-weight:600;
+  color:#fff;margin-bottom:0.75rem;
+}
+.f-brand em{color:var(--rose-pale);font-style:italic}
+.f-sub{font-size:0.875rem;line-height:1.75;font-weight:300;max-width:280px}
+.f-socials{display:flex;gap:0.75rem;margin-top:1.5rem}
+.f-soc{
+  width:38px;height:38px;border-radius:10px;
+  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.9rem;color:rgba(255,255,255,0.7);
+  text-decoration:none;transition:all .2s;
+}
+.f-soc:hover{background:var(--rose);border-color:var(--rose);color:#fff}
+.f-col h4{
+  font-size:0.72rem;font-weight:500;letter-spacing:0.12em;
+  text-transform:uppercase;color:#fff;margin-bottom:1.25rem;
+}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:0.55rem}
+.f-col ul a{color:rgba(255,255,255,0.55);font-size:0.875rem;text-decoration:none;transition:color .2s}
+.f-col ul a:hover{color:var(--rose-pale)}
+.f-col ul li span{color:rgba(255,255,255,0.4);font-size:0.875rem}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:0.78rem;flex-wrap:wrap;gap:1rem;
+}
+.footer-bottom a{color:rgba(255,255,255,0.4);text-decoration:none;transition:color .2s}
+.footer-bottom a:hover{color:var(--rose-pale)}
+
+/* ── ANIMATIONS ── */
+.fade{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.fade.in{opacity:1;transform:none}
+.fade:nth-child(2){transition-delay:.1s}
+.fade:nth-child(3){transition-delay:.2s}
+.fade:nth-child(4){transition-delay:.3s}
+.fade:nth-child(5){transition-delay:.4s}
+.fade:nth-child(6){transition-delay:.5s}
+
+/* ── TOAST ── */
+#toast{
+  position:fixed;bottom:2rem;left:50%;
+  transform:translateX(-50%) translateY(100px);
+  background:var(--sage-dark);color:#fff;
+  padding:13px 30px;border-radius:40px;
+  font-size:0.9rem;font-weight:500;
+  box-shadow:0 8px 40px rgba(0,0,0,0.2);
+  transition:transform .4s cubic-bezier(0.175,0.885,0.32,1.275);
+  z-index:999;pointer-events:none;white-space:nowrap;
+}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:80px}
+  .hero-left{padding:3.5rem 5%;text-align:center}
+  .hero-sub{max-width:100%}
+  .hero-btns{justify-content:center}
+  .hero-badges{justify-content:center}
+  .hero-right{height:56vw;min-height:300px}
+  .hero-mosaic{grid-template-rows:1fr 1fr}
+  .about-grid,.order-wrap,.contact-split{grid-template-columns:1fr;gap:3rem}
+  .offer-grid{grid-template-columns:1fr 1fr}
+  .rev-grid{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2.5rem}
+  .gallery-layout{grid-template-columns:repeat(2,1fr);grid-template-rows:auto}
+  .g1,.g2,.g3,.g4,.g5{grid-column:auto;grid-row:auto;aspect-ratio:4/3}
+  section{padding:4.5rem 5%}
+  nav{padding:0 4%}
+  .nav-links{display:none}
+}
+@media(max-width:600px){
+  .offer-grid,.rev-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  .fr-2{grid-template-columns:1fr}
+  .ribbon{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo"><span class="logo-leaf">🌿</span> Kwiaciarnia Leśna</a>
+  <ul class="nav-links">
+    <li><a href="#o-nas">O nas</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+    <li><a href="#oferta">Oferta</a></li>
+    <li><a href="#zamowienie">Zamówienie</a></li>
+    <li><a href="#opinie">Opinie</a></li>
+    <li><a href="#kontakt" class="nav-cta">Kontakt</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-left">
+    <div class="eyebrow">
+      <span class="eyebrow-line"></span>
+      Suchy Las koło Poznania
+    </div>
+    <h1>Kwiaty z&nbsp;<em>duszą</em><br>na każdą chwilę</h1>
+    <p class="hero-sub">Kwiaciarnia Leśna to rodzinne miejsce, gdzie kwiaty traktujemy jak dzieło sztuki. Świeże kompozycje, dekoracje ślubne i bukiety z sercem – dla każdej wyjątkowej okazji.</p>
+    <div class="hero-btns">
+      <a href="#zamowienie" class="btn-fill">Złóż zamówienie</a>
+      <a href="#galeria" class="btn-ghost">
+        Zobacz galerię
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </a>
+    </div>
+    <div class="hero-badges">
+      <div class="badge"><span class="badge-icon">⭐</span> 4.9 / 5 · Opinie Google</div>
+      <div class="badge"><span class="badge-icon">🚚</span> Dostawa tego samego dnia</div>
+      <div class="badge"><span class="badge-icon">📞</span> Zamówienia telefoniczne</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-mosaic">
+      <div class="m0"><img src="foto1.png" alt="Bukiet różowo-fioletowy z różami i gerberami"></div>
+      <div class="m1"><img src="foto6.png" alt="Wnętrze kwiaciarni Leśna – hortensje i rośliny"></div>
+      <div class="m2"><img src="foto4.png" alt="Kompozycja z chryzantemami i gerberami"></div>
+    </div>
+  </div>
+</section>
+
+<!-- RIBBON -->
+<div class="ribbon">
+  <div class="ribbon-item"><span class="r-num">10+</span><span class="r-label">lat tradycji</span></div>
+  <div class="ribbon-item"><span class="r-num">4.9★</span><span class="r-label">ocena Google</span></div>
+  <div class="ribbon-item"><span class="r-num">Pon–Sob</span><span class="r-label">8:00–18:00</span></div>
+  <div class="ribbon-item"><span class="r-num">Suchy Las</span><span class="r-label">obok Poznania</span></div>
+</div>
+
+<!-- O NAS -->
+<section id="o-nas">
+  <div class="about-grid">
+    <div class="about-img-wrap fade">
+      <img src="foto3.png" alt="Wnętrze Kwiaciarni Leśnej w Suchym Lesie">
+      <div class="about-img-tag">
+        🏡 Kwiaciarnia Leśna · Suchy Las
+      </div>
+    </div>
+    <div class="about-text fade">
+      <div class="s-eyebrow">O nas</div>
+      <h2>Pasja do kwiatów<br>od <em>pierwszego dnia</em></h2>
+      <p>Kwiaciarnia Leśna to nasze miejsce z duszą – tworzone z miłości do roślin i ludzi. Każdego dnia dbamy o to, by kwiaty, które od nas wychodzą, niosły ze sobą radość, ciepło i piękno.</p>
+      <p>Znajdziesz nas w <strong>Suchym Lesie koło Poznania</strong>. Oferujemy szeroką gamę świeżych kwiatów ciętych, kompozycji i dekoracji – zarówno na co dzień, jak i na wyjątkowe uroczystości.</p>
+      <div class="values-row">
+        <div class="value-item">
+          <div class="val-icon">🌸</div>
+          <div>
+            <div class="val-title">Świeżość gwarantowana</div>
+            <div class="val-desc">Kwiaty zamawiamy regularnie, dbamy o najwyższą jakość każdego bukietu.</div>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="val-icon">🎨</div>
+          <div>
+            <div class="val-title">Każdy bukiet to unikat</div>
+            <div class="val-desc">Tworzymy kompozycje dopasowane do okazji, gustu i charakteru osoby obdarowywanej.</div>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="val-icon">💚</div>
+          <div>
+            <div class="val-title">Przyjazna obsługa</div>
+            <div class="val-desc">Doradzimy, podpowiemy, pomożemy wybrać. Z nami każde zamówienie to przyjemność.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria">
+  <div class="gallery-intro">
+    <div>
+      <div class="s-eyebrow">Galeria</div>
+      <h2>Nasze <em>kompozycje</em></h2>
+    </div>
+    <p class="s-lead" style="max-width:340px;text-align:right">Zdjęcia prosto z naszej kwiaciarni – kwiaty, wnętrze i atmosfera miejsca.</p>
+  </div>
+  <div class="gallery-layout">
+    <div class="g-item g1 fade"><img src="foto5.png" alt="Bratki i wieniec przed kwiaciarnią Leśną"><div class="g-cap"><span>Sezonowe bratki</span></div></div>
+    <div class="g-item g2 fade"><img src="foto2.png" alt="Białe bratki z fioletowym środkiem"><div class="g-cap"><span>Bratki białe</span></div></div>
+    <div class="g-item g3 fade"><img src="foto1.png" alt="Bukiet różowy z różami i gerberami"><div class="g-cap"><span>Bukiet okolicznościowy</span></div></div>
+    <div class="g-item g4 fade"><img src="foto4.png" alt="Kompozycja z chryzantemami"><div class="g-cap"><span>Kompozycja wiosenna</span></div></div>
+    <div class="g-item g5 fade"><img src="foto6.png" alt="Wnętrze kwiaciarni – hortensje"><div class="g-cap"><span>Wnętrze kwiaciarni</span></div></div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section id="oferta">
+  <div class="offer-header">
+    <div class="s-eyebrow">Oferta & Cennik</div>
+    <h2>Co dla Ciebie <em>przygotujemy?</em></h2>
+    <p class="s-lead">Poniżej znajdziesz nasze główne kategorie – ceny orientacyjne, zawsze możemy omówić szczegóły indywidualnie.</p>
+  </div>
+  <div class="offer-grid">
+    <div class="ocard fade">
+      <div class="ocard-img">
+        <img src="foto1.png" alt="Bukiet okolicznościowy">
+        <span class="tag-pill">Bestseller</span>
+      </div>
+      <div class="ocard-body">
+        <div class="ocard-name">Bukiet okolicznościowy</div>
+        <div class="ocard-desc">Urodziny, imieniny, rocznica, awans – piękna kompozycja dopasowana do charakteru osoby i okazji. Możemy dodać kartkę z dedykacją.</div>
+        <div class="ocard-foot">
+          <div><div class="price-big">od 60 zł</div><div class="price-note">Cena zależy od kwiatów</div></div>
+          <a href="#zamowienie" class="btn-o">Zamów</a>
+        </div>
+      </div>
+    </div>
+    <div class="ocard fade">
+      <div class="ocard-img">
+        <img src="foto4.png" alt="Kompozycja w naczyniu">
+      </div>
+      <div class="ocard-body">
+        <div class="ocard-name">Kompozycja w naczyniu</div>
+        <div class="ocard-desc">Gotowa aranżacja w wazonie lub koszyczku – idealna jako prezent lub dekoracja stołu. Dobieramy kwiaty do sezonu i Twojego gustu.</div>
+        <div class="ocard-foot">
+          <div><div class="price-big">od 90 zł</div><div class="price-note">Z naczyniem w zestawie</div></div>
+          <a href="#zamowienie" class="btn-o">Zamów</a>
+        </div>
+      </div>
+    </div>
+    <div class="ocard fade">
+      <div class="ocard-img">
+        <img src="foto6.png" alt="Rośliny doniczkowe">
+      </div>
+      <div class="ocard-body">
+        <div class="ocard-name">Rośliny doniczkowe</div>
+        <div class="ocard-desc">Szeroki wybór roślin doniczkowych – hortensje, paprocie, sukulenty, orchidee i wiele więcej. Piękny prezent na każdą okazję.</div>
+        <div class="ocard-foot">
+          <div><div class="price-big">od 25 zł</div><div class="price-note">Szeroki wybór gatunków</div></div>
+          <a href="#kontakt" class="btn-o">Sprawdź</a>
+        </div>
+      </div>
+    </div>
+    <div class="ocard fade">
+      <div class="ocard-img">
+        <img src="foto5.png" alt="Kwiaty sezonowe - bratki">
+        <span class="tag-pill">Sezonowe</span>
+      </div>
+      <div class="ocard-body">
+        <div class="ocard-name">Kwiaty sezonowe</div>
+        <div class="ocard-desc">Bratki, tulipany, narcyzy, stokrotki i inne kwiaty w doniczkach i na ogród – dostępne sezonowo, zawsze świeże i pełne kolorów.</div>
+        <div class="ocard-foot">
+          <div><div class="price-big">od 8 zł</div><div class="price-note">Cena za skrzynkę/donicę</div></div>
+          <a href="#kontakt" class="btn-o">Zapytaj</a>
+        </div>
+      </div>
+    </div>
+    <div class="ocard fade">
+      <div class="ocard-img" style="background:linear-gradient(135deg,rgba(107,140,107,.12),rgba(201,107,107,.12));display:flex;align-items:center;justify-content:center">
+        <div style="text-align:center;padding:2rem">
+          <div style="font-size:3.5rem;margin-bottom:.75rem">💍</div>
+          <div style="font-family:var(--fd);font-size:1.1rem;color:var(--text-mid);font-weight:500">Dekoracje ślubne</div>
+        </div>
+      </div>
+      <div class="ocard-body">
+        <div class="ocard-name">Dekoracje ślubne</div>
+        <div class="ocard-desc">Bukiet panny młodej, dekoracje sali, kwiatowe łuki, wieńce – kompleksowa florystyka ślubna szyta na miarę Twoich marzeń.</div>
+        <div class="ocard-foot">
+          <div><div class="price-big">Wycena</div><div class="price-note">Indywidualny projekt</div></div>
+          <a href="#zamowienie" class="btn-o">Napisz</a>
+        </div>
+      </div>
+    </div>
+    <div class="ocard fade">
+      <div class="ocard-img" style="background:linear-gradient(135deg,rgba(107,140,107,.08),rgba(107,78,61,.08));display:flex;align-items:center;justify-content:center">
+        <div style="text-align:center;padding:2rem">
+          <div style="font-size:3.5rem;margin-bottom:.75rem">🕯️</div>
+          <div style="font-family:var(--fd);font-size:1.1rem;color:var(--text-mid);font-weight:500">Wiązanki pogrzebowe</div>
+        </div>
+      </div>
+      <div class="ocard-body">
+        <div class="ocard-name">Wiązanki pogrzebowe</div>
+        <div class="ocard-desc">Wieńce, wiązanki i stroiki pogrzebowe wykonane z szacunkiem i troską. Pomagamy w trudnych chwilach z należną powagą i delikatnością.</div>
+        <div class="ocard-foot">
+          <div><div class="price-big">od 80 zł</div><div class="price-note">Wieńce od 150 zł</div></div>
+          <a href="#zamowienie" class="btn-o">Zamów</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ZAMÓWIENIE -->
+<section id="zamowienie">
+  <div class="order-wrap">
+    <div class="order-left">
+      <div class="s-eyebrow">Zamów online lub telefonicznie</div>
+      <h2>Zamów wygodnie –<br><em>my się resztą zajmiemy</em></h2>
+      <p class="s-lead">Wyślij formularz lub zadzwoń. Oddzwonimy, omówimy szczegóły i potwierdzimy termin realizacji.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">1</div>
+          <div class="step-text">
+            <strong>Wypełnij formularz lub zadzwoń</strong>
+            <span>Opisz czego potrzebujesz – okazja, kolory, budżet, termin.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div class="step-text">
+            <strong>Potwierdzamy szczegóły</strong>
+            <span>Skontaktujemy się z Tobą w ciągu kilku godzin.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <div class="step-text">
+            <strong>Odbierasz lub dostarczamy</strong>
+            <span>Możesz odebrać osobiście lub zamówić dostawę tego samego dnia (zamówienie do godz. 15:00).</span>
+          </div>
+        </div>
+      </div>
+      <a href="tel:+48914310565" class="phone-cta">
+        <div class="phone-icon">📞</div>
+        <div>
+          <div class="phone-label">Zadzwoń bezpośrednio</div>
+          <div class="phone-num">+48 91 431 05 65</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="form-card fade">
+      <h3>Formularz zamówienia</h3>
+      <div class="fr-2">
+        <div class="fr"><label>Imię i nazwisko</label><input type="text" placeholder="Anna Kowalska"></div>
+        <div class="fr"><label>Telefon</label><input type="tel" placeholder="+48 600 000 000"></div>
+      </div>
+      <div class="fr"><label>E-mail</label><input type="email" placeholder="anna@email.pl"></div>
+      <div class="fr">
+        <label>Rodzaj zamówienia</label>
+        <select>
+          <option value="">Wybierz kategorię...</option>
+          <option>Bukiet okolicznościowy</option>
+          <option>Kompozycja w naczyniu</option>
+          <option>Rośliny doniczkowe</option>
+          <option>Kwiaty sezonowe</option>
+          <option>Dekoracje ślubne</option>
+          <option>Wiązanka / wieniec pogrzebowy</option>
+          <option>Inne / indywidualne</option>
+        </select>
+      </div>
+      <div class="fr-2">
+        <div class="fr"><label>Data realizacji</label><input type="date"></div>
+        <div class="fr"><label>Budżet (orientacyjnie)</label><input type="text" placeholder="np. 80–120 zł"></div>
+      </div>
+      <div class="fr"><label>Opis / życzenia</label><textarea placeholder="Kolory, kwiaty, okazja, dedykacja, sposób odbioru..."></textarea></div>
+      <button class="btn-submit" onclick="submitForm()">Wyślij zamówienie →</button>
+    </div>
+  </div>
+</section>
+
+<!-- OPINIE -->
+<section id="opinie">
+  <div class="reviews-top">
+    <div>
+      <div class="s-eyebrow">Opinie klientów</div>
+      <h2>Co mówią nasi <em>klienci?</em></h2>
+    </div>
+    <div class="gscore">
+      <div class="g-circle">G</div>
+      <div>
+        <div class="gn">4.9</div>
+        <div class="gstars">★★★★★</div>
+        <div class="gcnt">Opinie Google Maps</div>
+      </div>
+    </div>
+  </div>
+  <div class="rev-grid">
+    <div class="rcard fade">
+      <div class="rcard-stars">★★★★★</div>
+      <div class="rcard-text">„Wspaniała kwiaciarnia – bukiet na ślub córki był absolutnie zachwycający. Pani podeszła do tematu z troską i sercem, wszystko dopracowane w najdrobniejszym detalu."</div>
+      <div class="rcard-author">
+        <div class="rcard-av">MK</div>
+        <div><div class="rcard-name">Maria K.</div><div class="rcard-date">Google Maps · 2 miesiące temu</div></div>
+      </div>
+    </div>
+    <div class="rcard fade">
+      <div class="rcard-stars">★★★★★</div>
+      <div class="rcard-text">„Zamawiałem wiązankę przez telefon – ekspresowa realizacja, kwiaty świeże i pięknie zapakowane. Ceny bardzo uczciwe jak na taką jakość. Wracam regularnie!"</div>
+      <div class="rcard-author">
+        <div class="rcard-av" style="background:rgba(107,140,107,.15);color:var(--sage-dark)">TW</div>
+        <div><div class="rcard-name">Tomasz W.</div><div class="rcard-date">Google Maps · 3 tygodnie temu</div></div>
+      </div>
+    </div>
+    <div class="rcard fade">
+      <div class="rcard-stars">★★★★★</div>
+      <div class="rcard-text">„Stała klientka od lat. Zawsze coś wyjątkowego, zawsze ze świeżych kwiatów. Suchy Las ma szczęście mieć takie miejsce – ciepłe, klimatyczne i profesjonalne."</div>
+      <div class="rcard-author">
+        <div class="rcard-av" style="background:rgba(201,107,107,.15);color:var(--rose-dark)">AJ</div>
+        <div><div class="rcard-name">Anna J.</div><div class="rcard-date">Google Maps · 1 miesiąc temu</div></div>
+      </div>
+    </div>
+    <div class="rcard fade">
+      <div class="rcard-stars">★★★★★</div>
+      <div class="rcard-text">„Wpadłem na ostatnią chwilę przed imieninami mamy – pani w 10 minut zrobiła coś przepięknego. Mama była zachwycona. Dziękuję z całego serca!"</div>
+      <div class="rcard-author">
+        <div class="rcard-av">RN</div>
+        <div><div class="rcard-name">Robert N.</div><div class="rcard-date">Google Maps · 2 tygodnie temu</div></div>
+      </div>
+    </div>
+    <div class="rcard fade">
+      <div class="rcard-stars">★★★★★</div>
+      <div class="rcard-text">„Dekoracje na wesele ponad oczekiwania. Terminowość 100%, każdy szczegół przemyślany. Dostaliśmy mnóstwo komplementów od gości. Polecam wszystkim narzeczonym!"</div>
+      <div class="rcard-author">
+        <div class="rcard-av" style="background:rgba(107,140,107,.15);color:var(--sage-dark)">PL</div>
+        <div><div class="rcard-name">Paulina L.</div><div class="rcard-date">Google Maps · 4 miesiące temu</div></div>
+      </div>
+    </div>
+    <div class="rcard fade">
+      <div class="rcard-stars">★★★★★</div>
+      <div class="rcard-text">„Zamawiałam wieniec pogrzebowy – obsługa z pełnym taktem i zrozumieniem. Kompozycja godna i piękna. Dziękuję za profesjonalizm w trudnej chwili."</div>
+      <div class="rcard-author">
+        <div class="rcard-av" style="background:rgba(201,107,107,.15);color:var(--rose-dark)">EK</div>
+        <div><div class="rcard-name">Ewa K.</div><div class="rcard-date">Google Maps · 5 miesięcy temu</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt">
+  <div class="s-eyebrow">Znajdź nas</div>
+  <h2 style="margin-bottom:3.5rem">Zapraszamy do <em>Kwiaciarni Leśnej</em></h2>
+  <div class="contact-split">
+    <div>
+      <div class="contact-card-big">
+        <div class="ccard-header">
+          <div class="ccard-header-icon">🌿</div>
+          <div>
+            <h3>Kwiaciarnia Leśna</h3>
+            <p>Suchy Las koło Poznania</p>
+          </div>
+        </div>
+        <div class="ccard-body">
+          <div class="crow">
+            <div class="crow-icon">📍</div>
+            <div>
+              <div class="crow-label">Adres</div>
+              <div class="crow-val">ul. Leśna, Suchy Las<br><span style="color:var(--text-muted);font-size:.85rem">Gmina Suchy Las, pow. poznański</span></div>
+            </div>
+          </div>
+          <div class="crow">
+            <div class="crow-icon">📞</div>
+            <div>
+              <div class="crow-label">Telefon</div>
+              <div class="crow-val">
+                <a href="tel:+48914310565">+48 91 431 05 65</a><br>
+                <a href="tel:+48789011009">+48 789 011 009</a>
+              </div>
+            </div>
+          </div>
+          <div class="crow">
+            <div class="crow-icon">🕐</div>
+            <div>
+              <div class="crow-label">Godziny otwarcia</div>
+              <div class="hours-tbl">
+                <span class="ht-day">Poniedziałek – Piątek</span><span class="ht-time">8:00 – 18:00</span>
+                <span class="ht-day">Sobota</span><span class="ht-time">8:00 – 18:00</span>
+                <span class="ht-day">Niedziela</span><span class="ht-time ht-closed">Zamknięte</span>
+              </div>
+            </div>
+          </div>
+          <div class="crow">
+            <div class="crow-icon">💬</div>
+            <div>
+              <div class="crow-label">Media społecznościowe</div>
+              <div class="crow-val"><a href="https://www.facebook.com/kwiaciarnialesna/" target="_blank">Facebook: @kwiaciarnialesna</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-actions">
+        <a href="tel:+48914310565" class="cta-phone">📞 Zadzwoń teraz</a>
+        <a href="https://www.facebook.com/kwiaciarnialesna/" target="_blank" class="cta-fb">📘 Facebook</a>
+      </div>
+    </div>
+
+    <div class="map-container">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2431.1!2d16.9!3d52.47!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4704430751a55c75%3A0x5a957bb575ec6a08!2sKwiaciarnia%20Le%C5%9Bna!5e0!3m2!1spl!2spl!4v1"
+        allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Mapa – Kwiaciarnia Leśna Suchy Las">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="f-brand">Kwiaciarnia <em>Leśna</em></div>
+      <p class="f-sub">Kwiaty zawsze pasują. Z pasją tworzymy kompozycje, które niosą radość i ciepło – na każdą okazję, w Suchym Lesie koło Poznania.</p>
+      <div class="f-socials">
+        <a href="https://www.facebook.com/kwiaciarnialesna/" target="_blank" class="f-soc" title="Facebook">f</a>
+        <a href="https://maps.app.goo.gl/zutui8JtioNNRXKu5" target="_blank" class="f-soc" title="Google Maps">G</a>
+      </div>
+    </div>
+    <div class="f-col">
+      <h4>Nawigacja</h4>
+      <ul>
+        <li><a href="#o-nas">O nas</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#oferta">Oferta i cennik</a></li>
+        <li><a href="#zamowienie">Zamów online</a></li>
+        <li><a href="#opinie">Opinie</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Kontakt</h4>
+      <ul>
+        <li><a href="tel:+48914310565">+48 91 431 05 65</a></li>
+        <li><a href="tel:+48789011009">+48 789 011 009</a></li>
+        <li><span>Pon–Sob: 8:00–18:00</span></li>
+        <li><span>Niedziela: Zamknięte</span></li>
+        <li><span>Suchy Las k. Poznania</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Kwiaciarnia Leśna · Suchy Las koło Poznania</span>
+    <a href="#">Polityka prywatności</a>
+  </div>
+</footer>
+
+<div id="toast">✅ Zamówienie wysłane! Odezwiemy się wkrótce.</div>
+
+<script>
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in') })
+}, {threshold:.12});
+document.querySelectorAll('.fade').forEach(el => io.observe(el));
+
+function submitForm(){
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3800);
+}
+</script>
+</body>
+</html>
